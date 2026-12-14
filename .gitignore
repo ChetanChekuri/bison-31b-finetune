@@ -1,0 +1,17 @@
+# Public code only. Keep all local datasets, runs and credentials out of Git.
+*
+!/.gitignore
+!/README.md
+!/backup.py
+!/test_backup.py
+!/fetch.py
+!/train.py
+!/model.py
+!/test_local.py
+!/night.sh
+!/requirements.txt
+!/assets/
+!/assets/config.json
+!/assets/model.safetensors.index.json
+!/assets/NOTICE
+!/assets/LICENSE
