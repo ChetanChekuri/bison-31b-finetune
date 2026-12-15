@@ -30,3 +30,7 @@
 !/round2/fetch.py
 !/challenge/
 !/challenge/score.py
+
+!/round3/
+!/round3/README.md
+!/round3/*.py

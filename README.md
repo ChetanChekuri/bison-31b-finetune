@@ -60,3 +60,7 @@ Run setup and check on the new hardware before copying a verified latest.pt into
 ## Second training experiment
 
 The [single-GPU experiment](round2/README.md) starts from the original Bison weights and uses a separate confirmation set. Private examples and keys are excluded.
+
+## Third training experiment
+
+[Round 3](round3/README.md) tested selection by prior model errors and token count. The experimental checkpoints did not pass the replacement criteria. The round 2 adapter remains the reference. The training data and answer keys are private.
