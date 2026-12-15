@@ -43,3 +43,16 @@ For a separate experiment with compatible pretokenized data, supply inputs/manif
 Use the original bundle and process count. A new machine needs setup and check. With training stopped, verify the recovery file against the saved SHA-256 digest and place a verified copy at run/latest.pt. If restoring from GitHub, select the newest successfully uploaded resume asset by update time and verify its release digest. Use the older copy if necessary. Rerun the same training command to resume. Only load checkpoints from a trusted run.
 
 A completed adapter can be evaluated with `bash night.sh eval --adapter 1` after placing the corresponding file at run/adapter-1.safetensors. Adapter files use the custom layer names in model.py. The optimizer checkpoint is needed to continue the original training trajectory.
+
+## Four 40 GB A100 GPUs
+
+The a100 directory contains the alternate launcher and training files for the same private kit. Frozen projections are split across four workers and gathered on demand. The adapters, global batch size and optimizer state keep their original shapes. All workers perform the same number of evaluation passes. Padded passes contribute no metrics.
+
+Run the CPU correctness test from a100 with `python -m torch.distributed.run --standalone --nproc-per-node=4 test_partition.py`. To prepare a fresh copy of the private kit, verify its original SHA256SUMS first, then overlay model.py, train.py, fetch.py, night.sh and shard.py from a100. Keep the original SHA256SUMS as the checkpoint compatibility identifier. Generate a separate manifest covering the actual runtime before transferring the kit.
+
+```bash
+sha256sum $(awk '{print $2}' SHA256SUMS) SHA256SUMS shard.py > A100SUMS
+bash night.sh verify
+```
+
+Run setup and check on the new hardware before copying a verified latest.pt into run and resuming training. The optional extra_eval.py needs the private extended evaluation inputs. These adapters train a four-choice scoring head through attention LoRA. Development scores do not establish performance on the Artificial Analysis leaderboard.

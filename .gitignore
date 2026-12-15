@@ -15,3 +15,7 @@
 !/assets/model.safetensors.index.json
 !/assets/NOTICE
 !/assets/LICENSE
+
+!/a100/
+!/a100/*.py
+!/a100/night.sh
