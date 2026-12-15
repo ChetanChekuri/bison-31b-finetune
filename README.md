@@ -56,3 +56,7 @@ bash night.sh verify
 ```
 
 Run setup and check on the new hardware before copying a verified latest.pt into run and resuming training. The optional extra_eval.py needs the private extended evaluation inputs. Training updates attention adapters using scores from four frozen output rows. Development scores do not establish performance on the Artificial Analysis leaderboard.
+
+## Second training experiment
+
+The [single-GPU experiment](round2/README.md) starts from the original Bison weights and uses a separate confirmation set. Private examples and keys are excluded.

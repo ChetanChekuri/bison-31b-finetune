@@ -19,3 +19,14 @@
 !/a100/
 !/a100/*.py
 !/a100/night.sh
+
+!/round2/
+!/round2/README.md
+!/round2/run.py
+!/round2/go.sh
+!/round2/evaluate.py
+!/round2/verify.py
+!/round2/test_score.py
+!/round2/fetch.py
+!/challenge/
+!/challenge/score.py
