@@ -55,4 +55,4 @@ sha256sum $(awk '{print $2}' SHA256SUMS) SHA256SUMS shard.py > A100SUMS
 bash night.sh verify
 ```
 
-Run setup and check on the new hardware before copying a verified latest.pt into run and resuming training. The optional extra_eval.py needs the private extended evaluation inputs. These adapters train a four-choice scoring head through attention LoRA. Development scores do not establish performance on the Artificial Analysis leaderboard.
+Run setup and check on the new hardware before copying a verified latest.pt into run and resuming training. The optional extra_eval.py needs the private extended evaluation inputs. Training updates attention adapters using scores from four frozen output rows. Development scores do not establish performance on the Artificial Analysis leaderboard.
